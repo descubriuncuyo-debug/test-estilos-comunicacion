@@ -24,7 +24,7 @@
 </head>
 <body class="bg-amber-50 min-h-screen py-12 px-4">
 
-    <div class="max-w-[900px] mx-auto bg-[#FFF7D6] rounded-[18px] overflow-hidden shadow-[0_3px_12px_rgba(0,0,0,0.08)] relative">
+    <div class="max-w-[1000px] mx-auto bg-[#FFF7D6] rounded-[18px] overflow-hidden shadow-[0_3px_12px_rgba(0,0,0,0.08)] relative">
         
         <!-- Barra superior degradada -->
         <div style="height: 18px; width: 100%; background: linear-gradient(to right, #E49A00 0%, #F7C40D 45%, #FFD84A 80%, #FFF7D6 100%);"></div>
@@ -56,12 +56,13 @@
                 </div>
 
                 <div style="background: rgba(255,255,255,0.60); border-left: 8px solid #F7C40D; border-radius: 12px; padding: 20px; margin-bottom: 32px;">
-                    <h3 style="margin: 0 0 8px 0; color: #e49a00; font-size: 19px; font-weight: bold;">Escala de Valoración</h3>
-                    <p style="margin: 0 0 10px 0; font-size: 16px;">Selecciona el nivel de frecuencia con el que te identificas en cada frase:</p>
-                    <ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.6;">
-                        <li><strong>A veces:</strong> Lo haces u ocurre de forma ocasional.</li>
-                        <li><strong>Muchas veces:</strong> Es una conducta frecuente en ti.</li>
-                        <li><strong>Casi siempre / Siempre:</strong> Describe perfectamente tu proceder habitual.</li>
+                    <h3 style="margin: 0 0 12px 0; color: #e49a00; font-size: 19px; font-weight: bold;">Escala de Frecuencia</h3>
+                    <p style="margin: 0 0 12px 0; font-size: 16px;">Asigna un puntaje de acuerdo con la frecuencia de cada frase:</p>
+                    <ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.8;">
+                        <li><strong>0 - Nunca o casi nunca:</strong> No te identificas o casi nunca actúas así.</li>
+                        <li><strong>1 - A veces:</strong> Lo haces u ocurre de forma ocasional.</li>
+                        <li><strong>2 - Muchas veces:</strong> Es una conducta frecuente en ti.</li>
+                        <li><strong>3 - Casi siempre o siempre:</strong> Describe perfectamente tu proceder habitual.</li>
                     </ul>
                 </div>
 
@@ -85,7 +86,7 @@
                     </div>
                 </div>
 
-                <!-- Contenedor dinámico de preguntas extraídas de la tabla -->
+                <!-- Contenedor dinámico de preguntas -->
                 <div id="contenedor-preguntas" class="space-y-4"></div>
 
                 <!-- Botones de Navegación -->
@@ -123,7 +124,7 @@
                     </div>
                 </div>
 
-                <!-- Descripciones e Interpretación del Perfil de Comunicación -->
+                <!-- Descripciones -->
                 <div class="bg-white/90 p-6 rounded-xl space-y-6 border border-amber-200">
                     <h3 style="color: #e49a00; font-size: 22px; font-weight: bold; border-bottom: 2px solid #FFD84A; padding-bottom: 5px; margin-bottom: 15px;">
                         ¿Qué significan tus resultados?
@@ -150,7 +151,7 @@
                     </div>
                 </div>
 
-                <!-- Acciones Finales -->
+                <!-- Botones Finales -->
                 <div id="btn-acciones-finales" style="text-align: center; margin-top: 35px; display: flex; justify-content: center; gap: 15px;">
                     <button onclick="window.print()" style="background: #e49a00; color: white; font-weight: bold; padding: 12px 30px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px;" class="hover:bg-[#c98800] shadow">
                         📥 Guardar como PDF / Imprimir
@@ -161,7 +162,6 @@
                 </div>
             </div>
 
-            <!-- Footer Institucional Descubrí UNCUYO -->
             <footer style="text-align: center; margin-top: 40px; font-size: 12px; color: #7a7a7a; font-weight: bold; line-height: 1.5;" class="no-print pt-4 border-t border-amber-200">
                 Sitio creado con fines educativos para el Programa Descubrí UNCUYO<br>
                 Universidad Nacional de Cuyo.
@@ -170,7 +170,6 @@
     </div>
 
     <script>
-        // Banco de 68 afirmaciones extraídas del archivo "TEST - ESTILOS DE COMUNICACIÓN COPIA UNCUYO(Tabla).csv"
         const preguntas = [
             { id: 1, texto: "Estoy pendiente del qué dirán al opinar o actuar", estilo: "funcional" },
             { id: 2, texto: "Procuro convencer a otros de que tengo razón ", estilo: "normativo" },
@@ -225,7 +224,7 @@
             { id: 51, texto: "Valoro sobre todo la objetividad", estilo: "analitico" },
             { id: 52, texto: "Me es difícil concentrarme por mucho tiempo", estilo: "intuitivo" },
             { id: 53, texto: "Soy empático y comprensivo", estilo: "funcional" },
-            { id: 54, texto: "Puedo decir ¡No! Sin dudar después", style: "normativo" },
+            { id: 54, texto: "Puedo decir ¡No! Sin dudar después", estilo: "normativo" },
             { id: 55, texto: "Logro distinguir entre los esencial y lo accesorio", estilo: "analitico" },
             { id: 56, texto: "Hablo de mis cosas en forma auténtica y sin rodeos", estilo: "intuitivo" },
             { id: 57, texto: "Procuro convencer a las personas con quienes converso", estilo: "funcional" },
@@ -235,7 +234,7 @@
             { id: 61, texto: "Procuro establecer una buena relación antes de tratar un tema", estilo: "funcional" },
             { id: 62, texto: "Doy mi opinión aun cuando sea impopular", estilo: "normativo" },
             { id: 63, texto: "Tiendo a analizar todo lo que me sucede", estilo: "analitico" },
-            { id: 64, texto: "Me gusta enfrentarme con nuevos desafíos y problemas", estilo: "intuitivo" },
+            { id: 64, texto: "Me gusta enfrentarme con nuevos desafíos and problemas", estilo: "intuitivo" },
             { id: 65, texto: "Me dejo influenciar o manipular por sentimientos de culpa", estilo: "funcional" },
             { id: 66, texto: "Soy muy estricto en cuestiones morales o éticas", estilo: "normativo" },
             { id: 67, texto: "Cuando converso con alguien, busco la causa de todo", estilo: "analitico" },
@@ -257,7 +256,7 @@
         function seleccionarRespuesta(idPregunta, valor) {
             respuestasUsuario[idPregunta] = valor;
             
-            [1, 2, 3].forEach(val => {
+            [0, 1, 2, 3].forEach(val => {
                 const btn = document.getElementById(`btn-${val}-${idPregunta}`);
                 if (val === valor) {
                     btn.style.background = "#E49A00";
@@ -271,7 +270,6 @@
             });
         }
 
-        // Renderizado paginado en bloques de 10 afirmaciones
         function renderizarBloque() {
             const contenedor = document.getElementById('contenedor-preguntas');
             contenedor.innerHTML = '';
@@ -282,10 +280,11 @@
 
             preguntasBloque.forEach(p => {
                 const div = document.createElement('div');
-                div.className = "flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 border-b border-amber-100 gap-4 bg-white/40 rounded-lg";
+                div.className = "flex flex-col lg:flex-row justify-between items-start lg:items-center p-4 border-b border-amber-100 gap-4 bg-white/40 rounded-lg";
 
                 const resActiva = respuestasUsuario[p.id];
                 
+                const style0 = resActiva === 0 ? "background: #E49A00; color: white; border-color: #E49A00;" : "background: white; color: #2d2d2d; border-color: #ccc;";
                 const style1 = resActiva === 1 ? "background: #E49A00; color: white; border-color: #E49A00;" : "background: white; color: #2d2d2d; border-color: #ccc;";
                 const style2 = resActiva === 2 ? "background: #E49A00; color: white; border-color: #E49A00;" : "background: white; color: #2d2d2d; border-color: #ccc;";
                 const style3 = resActiva === 3 ? "background: #E49A00; color: white; border-color: #E49A00;" : "background: white; color: #2d2d2d; border-color: #ccc;";
@@ -294,10 +293,11 @@
                     <div class="flex-1 text-[16px] text-gray-800 font-medium">
                         <strong><span style="color: #E49A00;">${p.id}.</span></strong> ${p.texto}
                     </div>
-                    <div class="flex gap-2 w-full sm:w-auto justify-start sm:justify-end">
-                        <button type="button" id="btn-1-${p.id}" onclick="seleccionarRespuesta(${p.id}, 1)" class="px-3 py-1.5 font-bold rounded-lg border-2 cursor-pointer text-xs sm:text-sm transition-all" style="${style1}">A veces</button>
-                        <button type="button" id="btn-2-${p.id}" onclick="seleccionarRespuesta(${p.id}, 2)" class="px-3 py-1.5 font-bold rounded-lg border-2 cursor-pointer text-xs sm:text-sm transition-all" style="${style2}">Muchas veces</button>
-                        <button type="button" id="btn-3-${p.id}" onclick="seleccionarRespuesta(${p.id}, 3)" class="px-3 py-1.5 font-bold rounded-lg border-2 cursor-pointer text-xs sm:text-sm transition-all" style="${style3}">Casi siempre</button>
+                    <div class="grid grid-cols-2 sm:flex gap-2 w-full lg:w-auto justify-start lg:justify-end">
+                        <button type="button" id="btn-0-${p.id}" onclick="seleccionarRespuesta(${p.id}, 0)" class="px-2.5 py-1.5 font-bold rounded-lg border-2 cursor-pointer text-xs sm:text-sm transition-all" style="${style0}">0 - Nunca</button>
+                        <button type="button" id="btn-1-${p.id}" onclick="seleccionarRespuesta(${p.id}, 1)" class="px-2.5 py-1.5 font-bold rounded-lg border-2 cursor-pointer text-xs sm:text-sm transition-all" style="${style1}">1 - A veces</button>
+                        <button type="button" id="btn-2-${p.id}" onclick="seleccionarRespuesta(${p.id}, 2)" class="px-2.5 py-1.5 font-bold rounded-lg border-2 cursor-pointer text-xs sm:text-sm transition-all" style="${style2}">2 - Muchas veces</button>
+                        <button type="button" id="btn-3-${p.id}" onclick="seleccionarRespuesta(${p.id}, 3)" class="px-2.5 py-1.5 font-bold rounded-lg border-2 cursor-pointer text-xs sm:text-sm transition-all" style="${style3}">3 - Siempre</button>
                     </div>
                 `;
                 contenedor.appendChild(div);
@@ -338,7 +338,6 @@
             }
         }
 
-        // Sistema matricial de corrección directa según el archivo original
         function calcularYMostrarResultados() {
             let puntajes = { funcional: 0, normativo: 0, analitico: 0, intuitivo: 0 };
             preguntas.forEach(p => { 
@@ -367,12 +366,11 @@
                 tr.innerHTML = `
                     <td class="py-3 font-bold" style="color: ${est.color}">${est.label}</td>
                     <td class="py-3 text-center font-bold text-xl">${pto}</td>
-                    <td class="py-3 text-right text-sm text-gray-500">De 17 a 51 pts</td>
+                    <td class="py-3 text-right text-sm text-gray-500">De 0 a 51 pts</td>
                 `;
                 cuerpo.appendChild(tr);
             });
 
-            // Generación dinámica del gráfico multidimensional con Chart.js
             const ctx = document.getElementById('graficoRadar').getContext('2d');
             new Chart(ctx, {
                 type: 'radar',
@@ -391,11 +389,11 @@
                 options: {
                     scales: {
                         r: {
-                            suggestedMin: 17,
+                            suggestedMin: 0,
                             suggestedMax: 51,
                             ticks: {
                                 font: { family: 'Trebuchet MS' },
-                                stepSize: 8
+                                stepSize: 10
                             }
                         }
                     },
